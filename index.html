@@ -2018,7 +2018,8 @@
       .page-header { flex-direction: column; }
       .page-hero-icon { display: none; }
     }
-  </style>
+      .lab-row:hover { background: var(--tt-gray200); }
+</style>
 </head>
 <body>
 <div class="app">
@@ -2062,10 +2063,6 @@
         <div class="nav-item mops-only" data-page="intel-lab">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8l-3 5h12l-3-5V3"/><path d="M6 3h8"/><path d="M9 11h2"/></svg>
           MOPS Intelligence Lab
-        </div>
-        <div class="nav-item mops-only" data-page="ai-playbook">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3"/><path d="M10 3v2M10 15v2M3 10h2M15 10h2M5.05 5.05l1.41 1.41M13.54 13.54l1.41 1.41M5.05 14.95l1.41-1.41M13.54 6.46l1.41-1.41"/></svg>
-          MOPS AI Playbook
         </div>
         <div class="nav-item mops-only" data-page="asana-boards">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 8h14M8 8v9"/></svg>
@@ -2378,107 +2375,52 @@
           <p style="font-size:13.5px;color:var(--tt-black300);line-height:1.7;margin:0">It is not a live metrics screen. Those live in <a href="https://mops-dashboard-sbqrdzy4sa-uw.a.run.app/" target="_blank" class="inline-link">MOPS HQ ↗</a> — where capacity, QA metrics, task assignments, and campaign schedules are tracked in real time. The MOPS OS is the written layer behind that work: the context, the processes, the team knowledge, and the tools that explain <em>why</em> and <em>how</em>.</p>
         </div>
 
-        <!-- Why We Built This -->
-        <div class="section-label">Why We Built This</div>
-        <div style="background:var(--tt-gray200);border-radius:var(--radius-lg);padding:14px 18px;margin-bottom:10px">
-          <p style="font-size:13.5px;color:var(--tt-black300);line-height:1.8;margin:0">As MOPS grew in scope and complexity, the tools, knowledge, and context needed to operate well became scattered across Slack, Google Drive, Meet recordings, and personal docs folders. There was no central place to find anything — and no formal way to capture learning, onboarding, ownership, or team contributions. The MOPS OS was built to fix that.</p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px">
-
-          <div class="card about-accordion" style="padding:0;overflow:hidden">
-            <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
-              <span style="font-size:20px">📂</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Knowledge was scattered everywhere</div><div style="font-size:12px;color:var(--tt-black300)">Docs in Drive, recordings in Meet, links in Slack — no single source of truth</div></div>
-              <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
-              <p style="font-size:13px;color:var(--tt-black300);line-height:1.7;margin:12px 0 10px">Process docs lived in Google Drive. KT session recordings sat in Google Meet history. Reference guides were shared in Slack and buried three weeks later. Notes from a session were in someone's personal Docs folder. To find anything, you had to remember who shared it, scroll through Slack history, or just ask the person directly — and hope they could find it too.</p>
-              <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:10px 14px;font-size:13px;color:#1e8a5e;font-weight:600;display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#2db783" stroke-width="1.3" fill="none"/><path d="M4.5 7l2 2 3.5-3.5" stroke="#2db783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Now: one central place. Self-serve. No asking required.</div>
-            </div>
-          </div>
-
-          <div class="card about-accordion" style="padding:0;overflow:hidden">
-            <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
-              <span style="font-size:20px">🎓</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Learning was informal and invisible</div><div style="font-size:12px;color:var(--tt-black300)">KT sessions happened — but had no structure, no home, and no lasting impact</div></div>
-              <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
-              <p style="font-size:13px;color:var(--tt-black300);line-height:1.7;margin:12px 0 10px">MOPS does a lot of knowledge transfer, tool training, and deep-dive sessions — but none of it was ever formalized. A session would happen over Google Meet, the recording would sit in Drive, a doc would be dropped in Slack, and that was it. No structure, no follow-through, no way to revisit it later. The team's learning was real — it just had nowhere to live.</p>
-              <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:10px 14px;font-size:13px;color:#1e8a5e;font-weight:600;display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#2db783" stroke-width="1.3" fill="none"/><path d="M4.5 7l2 2 3.5-3.5" stroke="#2db783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Now: MOPS Academy formalizes L&D — structured masterclasses with SME ownership, knowledge checks, and a clear learning path.</div>
-            </div>
-          </div>
-
-          <div class="card about-accordion" style="padding:0;overflow:hidden">
-            <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
-              <span style="font-size:20px">👤</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Ownership and expertise were unclear</div><div style="font-size:12px;color:var(--tt-black300)">Nobody knew who owned what — and individual contributions went uncelebrated</div></div>
-              <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
-              <p style="font-size:13px;color:var(--tt-black300);line-height:1.7;margin:12px 0 10px">People forgot who owned what. When a question came up about a tool or process, the team would spend time figuring out who to ask — and the person with the expertise had no formal way to own or showcase it. Individual contributions were happening but weren't being surfaced or celebrated.</p>
-              <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:10px 14px;font-size:13px;color:#1e8a5e;font-weight:600;display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#2db783" stroke-width="1.3" fill="none"/><path d="M4.5 7l2 2 3.5-3.5" stroke="#2db783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Now: L&D masterclasses have named SMEs. Roles and lane ownership are documented and visible to everyone.</div>
-            </div>
-          </div>
-
-          <div class="card about-accordion" style="padding:0;overflow:hidden">
-            <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
-              <span style="font-size:20px">🚀</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Onboarding was unstructured and people-dependent</div><div style="font-size:12px;color:var(--tt-black300)">New hires relied on whoever had bandwidth — inconsistent and heavy on senior members</div></div>
-              <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
-              <p style="font-size:13px;color:var(--tt-black300);line-height:1.7;margin:12px 0 10px">New MOPS Associates joined with no standardized path to ramp up. The onboarding experience depended entirely on who had bandwidth that week — which created inconsistency and put the load on senior team members.</p>
-              <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:10px 14px;font-size:13px;color:#1e8a5e;font-weight:600;display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#2db783" stroke-width="1.3" fill="none"/><path d="M4.5 7l2 2 3.5-3.5" stroke="#2db783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Now: a self-serve AI-powered 4-week onboarding journey — AI lessons, AI analysis per task, and AI insights for the Manager to support career development. No babysitting required.</div>
-            </div>
-          </div>
-
-          <div class="card about-accordion" style="padding:0;overflow:hidden">
-            <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
-              <span style="font-size:20px">🏆</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">MOPS is more than execution — and that wasn't visible</div><div style="font-size:12px;color:var(--tt-black300)">The depth of the team's work was invisible to leadership, stakeholders, and even the team itself</div></div>
-              <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
-              <p style="font-size:13px;color:var(--tt-black300);line-height:1.7;margin:12px 0 10px">The team builds campaigns, maintains quality, develops capabilities, and continuously improves how MOPS operates. But when everything is execution-focused, the depth of that work gets invisible — to leadership, to stakeholders, and sometimes even to the team itself. The QA Excellence Award, the team structure, the knowledge base — none of it had a home.</p>
-              <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:10px 14px;font-size:13px;color:#1e8a5e;font-weight:600;display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#2db783" stroke-width="1.3" fill="none"/><path d="M4.5 7l2 2 3.5-3.5" stroke="#2db783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Now: the MOPS OS makes the full picture visible — the team's expertise, contributions, standards, and growth — not just the campaign count.</div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Impact -->
-        <div class="section-label">Impact</div>
+        <!-- Why We Built This & Impact -->
+        <div class="section-label">Why We Built This &amp; Impact</div>
         <div style="background:var(--tt-gray200);border-radius:var(--radius-lg);padding:14px 18px;margin-bottom:10px">
           <p style="font-size:13.5px;font-weight:600;color:var(--tt-black);margin:0 0 4px">From Scattered to Self-Serve</p>
-          <p style="font-size:13px;color:var(--tt-black300);line-height:1.8;margin:0">The MOPS OS was built to solve real operational friction — not just to have a portal. Here's what that means in practice.</p>
+          <p style="font-size:13px;color:var(--tt-black300);line-height:1.8;margin:0">As MOPS grew in scope and complexity, the tools, knowledge, and context needed to operate well became scattered across Slack, Google Drive, Meet recordings, and personal docs folders. The MOPS OS was built to fix that. Each card below shows the problem, what changed, and what it means for the team.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px">
 
           <div class="card about-accordion" style="padding:0;overflow:hidden">
             <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
               <span style="font-size:20px">📂</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Knowledge that was buried is now findable in seconds</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">~13 min saved per lookup · ~2.5 hrs per person per week</span></div></div>
+              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Knowledge that was buried is now findable in seconds</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">~75% faster per lookup · ~1 hr saved team-wide every week · ~50 hrs a year</span></div></div>
               <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
-                <div style="background:#fff0f0;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#cc2c30;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Before</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Scroll Slack → ask the person → wait for a reply → hope they can find it<br><strong style="color:#cc2c30">~10–15 min per lookup</strong></div></div>
-                <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1e8a5e;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">After</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Search the MOPS Library → open the doc<br><strong style="color:#1e8a5e">~1–2 min per lookup</strong></div></div>
+                <div style="background:#fff0f0;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#cc2c30;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Before</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Docs spread across 4+ places: Slack, Google Drive, Meet recordings, and personal folders. Finding one meant scrolling history or messaging whoever shared it, which interrupted them too.<br><strong style="color:#cc2c30">~4 min per lookup</strong></div></div>
+                <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1e8a5e;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">After</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">80+ docs across 16 categories in one searchable MOPS Library, including by plain-language questions. No teammate gets pulled in.<br><strong style="color:#1e8a5e">Under 1 min per lookup</strong></div></div>
               </div>
+              <p style="font-size:11.5px;color:var(--tt-black300);margin:10px 0 0;font-style:italic">Based on a team poll (5 responses): most lookups took 2–5 min (avg ~4 min), about 3 times a week per person. Assumes ~1 min with the Library, across a 7-person team.</p>
             </div>
           </div>
 
           <div class="card about-accordion" style="padding:0;overflow:hidden">
             <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
               <span style="font-size:20px">🚀</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Onboarding that relied on people now runs itself — powered by AI</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">~20–30 hrs of senior team time saved per new hire · richer career conversations from day one</span></div></div>
+              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Onboarding that relied on manual work now runs on an AI-enabled portal</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">~85% less onboarding lead time · ~13–17 hrs saved per new hire · structured insights and richer career conversations from Day 1</span></div></div>
               <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
-                <div style="background:#fff0f0;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#cc2c30;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Before</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">POC spends ~2–3 hrs/day for 2 weeks walking new hires through everything — unstructured, inconsistent, and heavy on senior members</div></div>
-                <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1e8a5e;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">After</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Self-serve AI-powered 4-week journey — AI lessons, AI task analysis, AI Manager insights for career development. POC checks in, not leads.</div></div>
+                <div style="background:#fff0f0;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#cc2c30;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Before</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">The onboarding lead spent ~15–20 hrs per new hire rebuilding welcome docs, calendar invites, and self tasks, and checking in on every task. Progress was tracked through verbal check-ins, with no structured record.</div></div>
+                <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1e8a5e;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">After</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Self-serve, AI-enabled 4-week portal: sessions and self tasks are pre-built, every task gets AI feedback, and managers get AI-generated insights. The onboarding lead now spends ~2–3 hrs per new hire, focused on coaching instead of rebuilding and chasing.</div></div>
+              </div>
+              <div style="margin-top:12px;padding:12px 14px;background:var(--tt-gray200);border-radius:var(--radius-md)">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin-bottom:8px">What this means for the team</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:flex-start;gap:10px">
+                  <span style="font-size:15px;flex-shrink:0;line-height:1.4">⏱️</span>
+                  <div style="font-size:13px;color:var(--tt-black300);line-height:1.6"><strong style="color:var(--tt-black)">Hours go back to the team.</strong> Saved time goes back into team priorities, campaign execution, and projects.</div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:10px">
+                  <span style="font-size:15px;flex-shrink:0;line-height:1.4">📐</span>
+                  <div style="font-size:13px;color:var(--tt-black300);line-height:1.6"><strong style="color:var(--tt-black)">Consistency and scale.</strong> Every new hire gets the same quality of onboarding, with no extra effort for parallel hires.</div>
+                </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2486,13 +2428,20 @@
           <div class="card about-accordion" style="padding:0;overflow:hidden">
             <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
               <span style="font-size:20px">🎓</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Learning that happened once now lives permanently — for everyone</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">Reach and reusability multiplies with every new team member and cross-training goal</span></div></div>
+              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Learning that happened once is now reusable, testable, and leveled</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">100% of modules include a knowledge check · 3 levels, Foundational to Advanced · a growing library of modules</span></div></div>
               <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
-                <div style="background:#fff0f0;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#cc2c30;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Before</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">A KT session reached ~5 people once, then disappeared into Slack history and Meet recordings</div></div>
-                <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1e8a5e;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">After</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Structured masterclasses with named SMEs — accessible to new hires ramping up, current members deepening expertise, and anyone cross-training into a new lane</div></div>
+                <div style="background:#fff0f0;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#cc2c30;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Before</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">A KT session happened once over Google Meet. The recording sat in Drive, and anyone who missed it or joined later had to piece it together or ask for another live session, with no way to check what they'd learned.</div></div>
+                <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1e8a5e;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">After</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">KT sessions become structured modules with recordings, guides, and knowledge checks, organized by level. New hires ramp up, current members go deeper, and anyone can cross-train into a new lane, on their own time.</div></div>
+              </div>
+              <div style="margin-top:12px;padding:12px 14px;background:var(--tt-gray200);border-radius:var(--radius-md)">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin-bottom:8px">What this means for the team</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;align-items:flex-start;gap:10px"><span style="font-size:15px;flex-shrink:0;line-height:1.4">🔁</span><div style="font-size:13px;color:var(--tt-black300);line-height:1.6"><strong style="color:var(--tt-black)">0 repeat live KT sessions.</strong> Each KT is recorded once and reused by every new hire and cross-trainer in a structured module, instead of being run again live.</div></div>
+                  <div style="display:flex;align-items:flex-start;gap:10px"><span style="font-size:15px;flex-shrink:0;line-height:1.4">📈</span><div style="font-size:13px;color:var(--tt-black300);line-height:1.6"><strong style="color:var(--tt-black)">Learning is measurable.</strong> Every module ends with a knowledge check, showing what's been understood, not just what's been watched.</div></div>
+                </div>
               </div>
             </div>
           </div>
@@ -2500,13 +2449,20 @@
           <div class="card about-accordion" style="padding:0;overflow:hidden">
             <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
               <span style="font-size:20px">👤</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Ownership questions that caused interruptions are now answered instantly</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">~10–15 min saved per question</span></div></div>
+              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Ownership is clear, so requests reach the right person the first time</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">7 team members · 3 lanes · every role and SME documented in one place</span></div></div>
               <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
-                <div style="background:#fff0f0;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#cc2c30;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Before</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">"Who owns Hightouch again?" — figure out who to ask, send a message, wait for a response<br><strong style="color:#cc2c30">~10–15 min</strong></div></div>
-                <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1e8a5e;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">After</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Open The MOPS Team tab — roles, lanes, and SMEs are all documented<br><strong style="color:#1e8a5e">~30 seconds</strong></div></div>
+                <div style="background:#fff0f0;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#cc2c30;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Before</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Who owned what lived in people's heads. After lane changes or handoffs, questions went to the wrong person or a whole channel, and the expertise behind each KT session or process had no visible home.</div></div>
+                <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1e8a5e;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">After</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">The MOPS Team page documents every role, lane, and focus area, and each L&amp;D track names its SME. Anyone, including new hires and stakeholders, can see who to go to.</div></div>
+              </div>
+              <div style="margin-top:12px;padding:12px 14px;background:var(--tt-gray200);border-radius:var(--radius-md)">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin-bottom:8px">What this means for the team</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;align-items:flex-start;gap:10px"><span style="font-size:15px;flex-shrink:0;line-height:1.4">🎯</span><div style="font-size:13px;color:var(--tt-black300);line-height:1.6"><strong style="color:var(--tt-black)">Fewer misrouted questions.</strong> Less "does anyone know who…" in Slack, and requests go straight to the owner.</div></div>
+                  <div style="display:flex;align-items:flex-start;gap:10px"><span style="font-size:15px;flex-shrink:0;line-height:1.4">🌟</span><div style="font-size:13px;color:var(--tt-black300);line-height:1.6"><strong style="color:var(--tt-black)">Contributions are visible.</strong> Named SMEs and documented roles build credibility for the people behind the expertise.</div></div>
+                </div>
               </div>
             </div>
           </div>
@@ -2514,11 +2470,21 @@
           <div class="card about-accordion" style="padding:0;overflow:hidden">
             <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer">
               <span style="font-size:20px">🏆</span>
-              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Team contributions that were invisible are now celebrated</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">Team morale, healthy competition, and a visible record of growth</span></div></div>
+              <div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--tt-black)">Team excellence is now recorded, recognized, and visible over time</div><div style="font-size:12px;color:var(--tt-black300)"><span style="color:#2db783;font-weight:700">Team morale, healthy competition, and a visible record of growth</span></div></div>
               <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="accordion-body" style="display:none;padding:0 16px 14px;border-top:1px solid var(--tt-gray200)">
-              <p style="font-size:13px;color:var(--tt-black300);line-height:1.7;margin:12px 0 0">The QA Excellence Award, L&D SME ownership, and the Changelog make individual excellence visible — to the team and to leadership. MOPS is more than a campaign execution team. The MOPS OS makes the full picture visible: the expertise, the contributions, the standards, and the growth — not just the campaign count.</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+                <div style="background:#fff0f0;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#cc2c30;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Before</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Wins were shared in the moment, in a Slack thread, an award announcement, or a stakeholder's thank-you, then scrolled out of view. There was no single place to see the team's track record over time.</div></div>
+                <div style="background:#e8f8f1;border-radius:var(--radius-md);padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1e8a5e;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">After</div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">The QA Excellence Award history, Team QA Performance trends, Stakeholder Pulse feedback, and the MOPS Bulletin keep every win in one place, for the team and for leadership.</div></div>
+              </div>
+              <div style="margin-top:12px;padding:12px 14px;background:var(--tt-gray200);border-radius:var(--radius-md)">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin-bottom:8px">What this means for the team</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;align-items:flex-start;gap:10px"><span style="font-size:15px;flex-shrink:0;line-height:1.4">🏅</span><div style="font-size:13px;color:var(--tt-black300);line-height:1.6"><strong style="color:var(--tt-black)">Recognition that lasts.</strong> Awards and stakeholder shoutouts stay on record, not just in a Slack thread.</div></div>
+                  <div style="display:flex;align-items:flex-start;gap:10px"><span style="font-size:15px;flex-shrink:0;line-height:1.4">📊</span><div style="font-size:13px;color:var(--tt-black300);line-height:1.6"><strong style="color:var(--tt-black)">Evidence for growth conversations.</strong> Managers and team members can point to a real track record in check-ins and performance reviews.</div></div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -2686,59 +2652,86 @@
 
         <div class="page-header">
           <div class="page-header-text">
-            <div class="page-eyebrow">Intelligence Lab</div>
+            <div class="page-eyebrow">Operations</div>
             <h1 class="page-title">MOPS Intelligence Lab</h1>
-            <p class="page-desc">AI-powered tools and live intelligence for the Marketing Operations team — from campaign readiness analysis to real-time capacity monitoring and quality assurance.</p>
+            <p class="page-desc">Where MOPS uses and builds with AI. Open a tool in <strong>Tools</strong>, or see how we built them and grab prompts and recipes in <strong>Playbook</strong>.</p>
           </div>
         </div>
 
-        <div class="intel-lab-grid">
+        <!-- Tabs -->
+        <div style="display:flex;gap:4px;border-bottom:1px solid var(--tt-gray200);margin-bottom:4px">
+          <button id="lab-tab-tools" onclick="switchLabTab('tools')" style="background:none;border:none;padding:10px 14px;font-size:13.5px;font-weight:600;color:#009FD9;cursor:pointer;border-bottom:2px solid #009FD9;margin-bottom:-1px;font-family:inherit">Tools</button>
+          <button id="lab-tab-play" onclick="switchLabTab('play')" style="background:none;border:none;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--tt-black300);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit">Playbook</button>
+        </div>
 
-          <!-- MOPS HQ Dashboard -->
-          <div class="intel-lab-card" onclick="navigateToCampaign('dashboard')">
-            <div class="intel-lab-card-icon" style="background:linear-gradient(135deg,#009FD9,#5968e2)">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="15" width="5" height="9" rx="1"/><rect x="11" y="9" width="5" height="15" rx="1"/><rect x="19" y="5" width="5" height="19" rx="1"/></svg>
+        <!-- TOOLS -->
+        <div id="lab-panel-tools">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin:22px 0 8px">Open and use</div>
+          <div class="card" style="padding:0;overflow:hidden">
+            <div onclick="navigateToCampaign('dashboard')" class="lab-row" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--tt-gray200);cursor:pointer;text-decoration:none">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:14px;font-weight:600;color:var(--tt-black)">MOPS HQ</div>
+                <div style="font-size:12.5px;color:var(--tt-black300);margin-top:2px">Live pipeline, capacity, assignments, and QA metrics</div>
+              </div>
+              <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#e6f6fd;color:#007aaa;white-space:nowrap">AI-enabled</span>
+              <span style="font-size:11px;font-weight:700;color:#1e8a5e;white-space:nowrap">● Live</span>
+              <span style="color:var(--tt-black300);font-size:16px;width:14px;text-align:center">›</span>
             </div>
-            <div class="intel-lab-card-body">
-              <div class="intel-lab-card-label">Live Dashboard</div>
-              <div class="intel-lab-card-title">MOPS HQ</div>
-              <div class="intel-lab-card-desc">Real-time campaign pipeline, team capacity, assignments, and QA metrics. The operational nerve center of MOPS.</div>
-            </div>
-            <div class="intel-lab-card-arrow">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="#009FD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a href="https://claude.ai/artifact/TPGBYa5D4w4ji7cKbD6rzK" target="_blank" class="lab-row" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--tt-gray200);cursor:pointer;text-decoration:none">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:14px;font-weight:600;color:var(--tt-black)">New Hire Onboarding Portal</div>
+                <div style="font-size:12.5px;color:var(--tt-black300);margin-top:2px">Self-serve 4-week journey with AI lessons and task analysis</div>
+              </div>
+              <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#f4eeff;color:#7a50c4;white-space:nowrap">AI-powered</span>
+              <span style="font-size:11px;font-weight:700;color:#1e8a5e;white-space:nowrap">● Live</span>
+              <span style="color:var(--tt-black300);font-size:13px;width:14px;text-align:center">↗</span>
+            </a>
+            <div onclick="navigateToCampaign('about-portal')" class="lab-row" style="display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;text-decoration:none">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:14px;font-weight:600;color:var(--tt-black)">MOPS OS Portal</div>
+                <div style="font-size:12.5px;color:var(--tt-black300);margin-top:2px">This portal — the team operating guide</div>
+              </div>
+              <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#eef0fd;color:#3a47c4;white-space:nowrap">AI-built</span>
+              <span style="font-size:11px;font-weight:700;color:#1e8a5e;white-space:nowrap">● Live</span>
+              <span style="color:var(--tt-black300);font-size:16px;width:14px;text-align:center">›</span>
             </div>
           </div>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;align-items:center">
+            <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#eef0fd;color:#3a47c4;white-space:nowrap">AI-built</span><span style="font-size:12px;color:var(--tt-black300)">made with AI</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#f4eeff;color:#7a50c4;white-space:nowrap">AI-powered</span><span style="font-size:12px;color:var(--tt-black300)">AI runs inside it</span></div>
+            <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#e6f6fd;color:#007aaa;white-space:nowrap">AI-enabled</span><span style="font-size:12px;color:var(--tt-black300)">AI supports part of it</span></div>
+          </div>
+        </div>
 
-          <!-- Campaign Brief Analyzer -->
-          <div class="intel-lab-card" onclick="navigateToCampaign('brief-intelligence')">
-            <div class="intel-lab-card-icon" style="background:linear-gradient(135deg,#5968e2,#a97ff0)">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="20" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/><circle cx="20" cy="20" r="5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.9)"/><path d="M18.5 20h3M20 18.5v3" stroke="rgba(255,255,255,0.9)" stroke-width="1.4"/></svg>
+        <!-- PLAYBOOK -->
+        <div id="lab-panel-play" style="display:none">
+          <div class="card" style="padding:0;overflow:hidden;margin-top:24px">
+            <div class="lab-row" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--tt-gray200);">
+              <span style="font-size:13px;font-weight:700;color:#009FD9;width:20px">01</span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:14px;font-weight:600;color:var(--tt-black)">How We Built It</div>
+                <div style="font-size:12.5px;color:var(--tt-black300);margin-top:2px">How our AI tools were made and how they work</div>
+              </div>
+              <span style="font-size:12px;color:var(--tt-black300);white-space:nowrap">1 entry</span>
             </div>
-            <div class="intel-lab-card-body">
-              <div class="intel-lab-card-label">AI Powered</div>
-              <div class="intel-lab-card-title">Campaign Brief Analyzer</div>
-              <div class="intel-lab-card-desc">Analyze any campaign brief instantly — get a readiness score, gap analysis, and recommended next steps before MOPS begins execution.</div>
+            <div class="lab-row" style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--tt-gray200);">
+              <span style="font-size:13px;font-weight:700;color:#009FD9;width:20px">02</span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:14px;font-weight:600;color:var(--tt-black)">Prompt Library</div>
+                <div style="font-size:12.5px;color:var(--tt-black300);margin-top:2px">Tested prompts to copy and reuse</div>
+              </div>
+              <span style="font-size:12px;color:var(--tt-black300);white-space:nowrap">Soon</span>
             </div>
-            <div class="intel-lab-card-arrow">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="#5968e2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="lab-row" style="display:flex;align-items:center;gap:14px;padding:14px 18px;">
+              <span style="font-size:13px;font-weight:700;color:#009FD9;width:20px">03</span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:14px;font-weight:600;color:var(--tt-black)">Automation Recipes</div>
+                <div style="font-size:12.5px;color:var(--tt-black300);margin-top:2px">Flows where AI is one step, like Workato and Hightouch</div>
+              </div>
+              <span style="font-size:12px;color:var(--tt-black300);white-space:nowrap">Soon</span>
             </div>
           </div>
-
-          <!-- QA Score Analyzer -->
-          <div class="intel-lab-card intel-lab-card-soon">
-            <div class="intel-lab-card-icon" style="background:linear-gradient(135deg,#2db783,#009FD9)">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/><path d="M22 22l-4-4"/></svg>
-            </div>
-            <div class="intel-lab-card-body">
-              <div class="intel-lab-card-label">AI Powered · Coming Soon</div>
-              <div class="intel-lab-card-title">QA Score Analyzer</div>
-              <div class="intel-lab-card-desc">Submit a completed QA checklist and get an AI-generated quality score, error risk assessment, and launch recommendation.</div>
-            </div>
-            <div class="intel-lab-card-arrow">
-              <span class="badge badge-yellow" style="background:#fff8e1;color:#8a6200;font-size:11px">Coming Soon</span>
-            </div>
-          </div>
-
+          <p style="font-size:12.5px;color:var(--tt-black300);margin-top:16px">Built something with AI? Ping <a href="https://thumbtack.slack.com/team/U015E6Z700N" target="_blank" class="inline-link">@Manel</a> to add it to any of the three categories.</p>
         </div>
 
       </section>
@@ -4069,9 +4062,7 @@ Include as much detail as possible:
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:20px">
           <a href="https://app.iterable.com/" target="_blank" class="card card-hover" style="text-decoration:none;padding:16px">
             <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#f8f9fa;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
-                <img src="data:image/png;base64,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" style="width:32px;height:32px;object-fit:contain">
-              </div>
+              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#009FD9;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;font-weight:800;color:#fff">I</div>
               <div style="flex:1">
                 <div class="card-title">Iterable</div>
                 <div class="card-subtitle">Customer lifecycle — email, push, in-app, SMS.</div>
@@ -4081,9 +4072,7 @@ Include as much detail as possible:
           </a>
           <a href="https://thumbtack.lightning.force.com/lightning/page/pardot/engagementStudio" target="_blank" class="card card-hover" style="text-decoration:none;padding:16px">
             <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#f8f9fa;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
-                <img src="data:image/png;base64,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" style="width:32px;height:32px;object-fit:contain">
-              </div>
+              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#5968e2;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;font-weight:800;color:#fff">P</div>
               <div style="flex:1">
                 <div class="card-title">Pardot</div>
                 <div class="card-subtitle">PRO-facing marketing automation and email.</div>
@@ -4097,9 +4086,7 @@ Include as much detail as possible:
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:20px">
           <a href="https://app.hightouch.com/thumbtack-prod/home" target="_blank" class="card card-hover" style="text-decoration:none;padding:16px">
             <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#f8f9fa;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
-                <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="40" height="40" rx="8" fill="#6762F8"/><path d="M10 28V12l10 8 10-8v16" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-              </div>
+              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#a97ff0;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;font-weight:800;color:#fff">H</div>
               <div style="flex:1">
                 <div class="card-title">Hightouch</div>
                 <div class="card-subtitle">Audience syncing, segmentation, and agentic workflows.</div>
@@ -4113,9 +4100,7 @@ Include as much detail as possible:
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:20px">
           <a href="https://console.statsig.com/6QJnPBK4YeuzcbDXWhNOFv/home" target="_blank" class="card card-hover" style="text-decoration:none;padding:16px">
             <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#f8f9fa;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
-                <img src="data:image/png;base64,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" style="width:32px;height:32px;object-fit:contain">
-              </div>
+              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#febe14;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;font-weight:800;color:#2F3033">S</div>
               <div style="flex:1">
                 <div class="card-title">Statsig</div>
                 <div class="card-subtitle">A/B testing, feature flags, and experiment analysis.</div>
@@ -4129,9 +4114,7 @@ Include as much detail as possible:
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:20px">
           <a href="https://app.contentful.com/spaces/zggiymqv4h87/views/entries" target="_blank" class="card card-hover" style="text-decoration:none;padding:16px">
             <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#f8f9fa;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
-                <img src="data:image/png;base64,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" style="width:32px;height:32px;object-fit:contain">
-              </div>
+              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#2db783;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;font-weight:800;color:#fff">C</div>
               <div style="flex:1">
                 <div class="card-title">Contentful</div>
                 <div class="card-subtitle">CMS for landing pages, in-app content, and web copy.</div>
@@ -4145,9 +4128,7 @@ Include as much detail as possible:
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:20px">
           <a href="https://www.figma.com/files/644286392538495008/recents-and-sharing/recently-viewed?fuid=858640924436043929" target="_blank" class="card card-hover" style="text-decoration:none;padding:16px">
             <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#f8f9fa;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
-                <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="40" height="40" rx="8" fill="#1E1E1E"/><rect x="13" y="8" width="7" height="7" rx="2" fill="#FF7262"/><rect x="13" y="16.5" width="7" height="7" rx="2" fill="#A259FF"/><rect x="13" y="25" width="7" height="7" rx="3.5" fill="#0ACF83"/><rect x="21" y="8" width="7" height="7" rx="2" fill="#F24E1E"/><circle cx="24.5" cy="20" r="3.5" fill="#1ABCFE"/></svg>
-              </div>
+              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#ff5a5f;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;font-weight:800;color:#fff">F</div>
               <div style="flex:1">
                 <div class="card-title">Figma</div>
                 <div class="card-subtitle">Design source of truth for email and campaign assets.</div>
@@ -4157,9 +4138,7 @@ Include as much detail as possible:
           </a>
           <a href="https://lucid.app/documents#/home?folder_id=recent" target="_blank" class="card card-hover" style="text-decoration:none;padding:16px">
             <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#f8f9fa;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
-                <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="40" height="40" rx="8" fill="#E8552D"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" font-family="Arial,sans-serif" fill="white">L</text></svg>
-              </div>
+              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#2F3033;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;font-weight:800;color:#fff">L</div>
               <div style="flex:1">
                 <div class="card-title">Lucid</div>
                 <div class="card-subtitle">Diagramming and visual collaboration.</div>
@@ -4176,93 +4155,7 @@ Include as much detail as possible:
       <!-- ══ AI ORCHESTRATION ══════════════════════════════ -->
       <!-- ══ AI ORCHESTRATION ══════════════════════════════ -->
       <!-- ══ AI ORCHESTRATION ══════════════════════════════ -->
-      <!-- ══ AI ORCHESTRATION ══════════════════════════════ -->
-      <section class="page" id="page-ai-playbook">
-
-        <div class="page-header">
-          <div class="page-header-text">
-            <div class="page-eyebrow">Operations</div>
-            <h1 class="page-title">MOPS AI Playbook</h1>
-            <p class="page-desc">A living playbook of how MOPS builds with AI — workflows, prompts, and automation the team has built and tested.</p>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom:20px;border-left:3px solid #a97ff0;background:linear-gradient(135deg,#f9f5ff 0%,#f0f4ff 100%)">
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#7a50c4;margin-bottom:8px">What This Is</div>
-          <p style="font-size:13.5px;color:var(--tt-black300);line-height:1.8;margin:0 0 12px">MOPS doesn't just use AI — we build with it. This page documents AI-powered workflows, reusable prompts, and automation logic so that what one person figures out becomes something the entire team can use.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <span style="background:#fff;color:#7a50c4;font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px;border:1px solid rgba(169,127,240,0.2)">Reusable Prompts</span>
-            <span style="background:#fff;color:#7a50c4;font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px;border:1px solid rgba(169,127,240,0.2)">AI-Powered Workflows</span>
-            <span style="background:#fff;color:#7a50c4;font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px;border:1px solid rgba(169,127,240,0.2)">Automation Recipes</span>
-          </div>
-        </div>
-
-        <div class="section-label">AI-Powered Workflows</div>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
-          <div class="card" style="padding:0;overflow:hidden">
-            <div style="padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--tt-gray200)">
-              <div style="font-size:20px;flex-shrink:0">🤖</div>
-              <div style="flex:1">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px">
-                  <div style="font-size:14px;font-weight:700;color:var(--tt-black)">MOPS OS Portal — AI-Built Internal Tool</div>
-                  <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#2db783;color:#fff">Live</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  <span style="font-size:12px;color:var(--tt-black300)">Manel Martos · Enablement</span>
-                  <span style="color:var(--tt-black300);font-size:12px">·</span>
-                  <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#e6f6fd;color:#007aaa">Enablement</span> <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#e6f6fd;color:#007aaa">Process Improvement</span>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex">
-              <div style="flex:1;padding:14px 16px;border-right:1px solid var(--tt-gray200)">
-                <p style="font-size:13px;color:var(--tt-black300);line-height:1.65;margin:0 0 12px">A fully functional team operating guide built entirely through Claude with zero coding required. One HTML file, GitHub Pages hosted, updated through natural language prompts in minutes.</p>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
-                  <span style="font-size:11px;font-weight:600;color:var(--tt-black300)">Impact</span>
-                  <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#eef0fd;color:#3a47c4">Time Saved</span> <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#eef0fd;color:#3a47c4">Scale & Reach</span> <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#eef0fd;color:#3a47c4">Process Standardization</span>
-                </div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
-                  <span style="font-size:11px;font-weight:600;color:var(--tt-black300)">Dependencies</span>
-                  <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#e8f8f1;color:#1e8a5e">Claude</span> <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#e8f8f1;color:#1e8a5e">GitHub Pages</span>
-                </div>
-              </div>
-              <div style="width:140px;flex-shrink:0;padding:14px;background:var(--tt-gray200)">
-                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin-bottom:10px">Metrics</div>
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--tt-gray300)">
-                  <span style="font-size:12px;color:var(--tt-black300)">Scalability</span>
-                  <span style="font-size:12px;font-weight:700;color:#ff5a5f">High</span>
-                </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0">
-                  <span style="font-size:12px;color:var(--tt-black300)">Maintenance</span>
-                  <span style="font-size:12px;font-weight:700;color:#2db783">Low</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-label">Prompt Library</div>
-        <div class="card" style="margin-bottom:20px;text-align:center;padding:32px 24px">
-          <div style="font-size:26px;margin-bottom:8px">✍️</div>
-          <div style="font-size:14px;font-weight:700;color:var(--tt-black);margin-bottom:4px">Coming Soon</div>
-          <div style="font-size:13px;color:var(--tt-black300);max-width:400px;margin:0 auto;line-height:1.7">Reusable prompts the team has tested for campaign QA, brief analysis, stakeholder comms, and data interpretation.</div>
-        </div>
-
-        <div class="section-label">Automation Recipes</div>
-        <div class="card" style="margin-bottom:20px;text-align:center;padding:32px 24px">
-          <div style="font-size:26px;margin-bottom:8px">⚙️</div>
-          <div style="font-size:14px;font-weight:700;color:var(--tt-black);margin-bottom:4px">Coming Soon</div>
-          <div style="font-size:13px;color:var(--tt-black300);max-width:400px;margin:0 auto;line-height:1.7">Step-by-step replicable automation flows — Workato triggers, Hightouch agentic workflows, and AI-assisted campaign processes.</div>
-        </div>
-
-        <div style="background:linear-gradient(135deg,#f4eeff 0%,#eef0fd 100%);border-radius:var(--radius-lg);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid rgba(169,127,240,0.2)">
-          <div>
-            <div style="font-size:13.5px;font-weight:700;color:var(--tt-black);margin-bottom:4px">Built something with AI? Add it here.</div>
-            <div style="font-size:13px;color:var(--tt-black300)">Ping <a href="https://thumbtack.slack.com/team/U015E6Z700N" target="_blank" style="color:#7a50c4;font-weight:600">@Manel</a> on Slack to get it added.</div>
-          </div>
-        </div>
-
-      </section>
+      
 
 
 
@@ -4596,6 +4489,51 @@ Include as much detail as possible:
             <p class="page-desc">A running log of every major update, addition, and revision to the MOPS OS portal.</p>
           </div>
         </div>
+
+          <!-- Nov 17 -->
+          <div style="display:flex;gap:14px;margin-bottom:4px">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+              <div style="width:36px;height:36px;border-radius:50%;background:#e6f6fd;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;border:2px solid #009FD920">✨</div>
+              <div style="width:2px;flex:1;background:var(--tt-gray200);margin-top:6px;min-height:20px"></div>
+            </div>
+            <div style="flex:1;padding-bottom:20px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+                <div style="font-size:13px;font-weight:700;color:var(--tt-black)">November 17, 2026 (PHT)</div>
+                <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#e6f6fd;color:#007aaa">Update</span>
+              </div>
+              <div class="card" style="padding:14px 16px">
+                <div style="font-size:14px;font-weight:700;color:var(--tt-black);margin-bottom:4px">Simplified Lab, Projects &amp; About Cleanup</div>
+                <div style="font-size:11.5px;color:var(--tt-black300);margin-bottom:10px">By Manel Martos</div>
+                <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">About the MOPS OS: merged <em>Why We Built This</em> and <em>Impact</em> into one section, <strong>Why We Built This &amp; Impact</strong>. The five Impact cards now carry the problem, the result, and what it means for the team.</div></div><div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">MOPS Intelligence Lab: removed MOPS Brief Intelligence (Campaign Brief Analyzer) and QA Score Analyzer from the Tools tab.</div></div><div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Playbook tab simplified to a clean three-row list (How We Built It, Prompt Library, Automation Recipes), ready to fill in. Removed the <em>In the pipeline</em> section and updated the Lab description to match.</div></div><div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">MOPS Projects &amp; Initiatives: added three Live projects with owner, categories, launch date, and an Open link: MOPS HQ (Seann Demafeliz, June 2026), MOPS OS Portal (Manel Martos, November 2026), and New Hire Onboarding Portal (Manel Martos, October 2026). Added a <em>Live</em> status to the legend.</div></div><div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Removed the MOPS Brief Intelligence, Hightouch Audience Migration, and MOPS QA Automation project cards.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nov 9 -->
+          <div style="display:flex;gap:14px;margin-bottom:4px">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+              <div style="width:36px;height:36px;border-radius:50%;background:#eef0fd;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#3a47c4;flex-shrink:0;border:2px solid #3a47c420">🔄</div>
+              <div style="width:2px;flex:1;background:var(--tt-gray200);margin-top:6px;min-height:20px"></div>
+            </div>
+            <div style="flex:1;padding-bottom:20px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+                <div style="font-size:13px;font-weight:700;color:var(--tt-black)">November 9, 2026 (PHT)</div>
+                <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#eef0fd;color:#3a47c4">Major Update</span>
+              </div>
+              <div class="card" style="padding:14px 16px">
+                <div style="font-size:14px;font-weight:700;color:var(--tt-black);margin-bottom:4px">Intelligence Lab, Hightouch Track &amp; Impact Refresh</div>
+                <div style="font-size:11.5px;color:var(--tt-black300);margin-bottom:10px">By Manel Martos · covers updates since October 27</div>
+                <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">MOPS Intelligence Lab rebuilt as the single home for AI: a <strong>Tools</strong> tab (MOPS HQ, Campaign Brief Analyzer, New Hire Onboarding Portal, MOPS OS, QA Score Analyzer) with AI-built, AI-powered, and AI-enabled pills, and a <strong>Playbook</strong> tab with three categories: How We Built It, Prompt Library, and Automation Recipes. The separate AI Orchestration / MOPS AI Playbook page was merged in.</div></div>
+                <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Learning &amp; Development: launched the leveled <strong>Hightouch</strong> learning track (Foundational and Advanced modules), with Gen Peña as SME and a knowledge check per module.</div></div>
+                <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">About the MOPS OS: rewrote all five Impact cards with defensible numbers (~85% less onboarding lead time, ~80% faster lookups, 100% of modules include a knowledge check), added "What this means for the team" takeaways, and realigned Why We Built This to match Impact in order and wording.</div></div>
+                <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">MOPS Toolkit: added <em>Docs We Update Regularly</em> (Journey Tracker, OKR and deployment trackers, Iterable schema, Statsig tracker, AI Opportunities Backlog) and redesigned the page into consistent rows.</div></div>
+                <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">MOPS Tech Stack: replaced tool logos with brand-color letter tiles.</div></div>
+                <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Stakeholder Pulse: replaced the embedded form and response sheet with direct links. Team QA Performance: fixed the chart not rendering on GitHub Pages.</div></div>
+                <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">Removed "· MOPS View" from every page label, now that the portal has a single view.</div></div>
+                <div style="display:flex;align-items:flex-start;gap:8px;"><div style="width:5px;height:5px;border-radius:50%;background:#009FD9;flex-shrink:0;margin-top:6px"></div><div style="font-size:13px;color:var(--tt-black300);line-height:1.6">New Hire Onboarding Portal: pre-filled the Week 4 capstone campaign and Asana task, added the capstone Google Meet link, and removed sample Ask MOPS questions.</div></div>
+              </div>
+            </div>
+          </div>
 
           <!-- Part 3 -->
           <div style="display:flex;gap:14px;margin-bottom:4px">
@@ -6029,6 +5967,7 @@ Include as much detail as possible:
         <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap">
           <span style="font-size:12px;font-weight:600;color:var(--tt-black300)">Status:</span>
           <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tt-black)"><span style="width:8px;height:8px;border-radius:50%;background:#2db783;display:inline-block"></span>Active</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tt-black)"><span style="width:8px;height:8px;border-radius:50%;background:#1e8a5e;display:inline-block"></span>Live</span>
           <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tt-black)"><span style="width:8px;height:8px;border-radius:50%;background:#009FD9;display:inline-block"></span>In Progress</span>
           <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tt-black)"><span style="width:8px;height:8px;border-radius:50%;background:#febe14;display:inline-block"></span>On Hold</span>
           <span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tt-black)"><span style="width:8px;height:8px;border-radius:50%;background:#a97ff0;display:inline-block"></span>Planning</span>
@@ -6040,62 +5979,33 @@ Include as much detail as possible:
 
           <div class="proj-card">
             <div class="proj-card-top">
-              <div class="proj-status" style="background:#e6f6fd;color:#009FD9">
-                <span class="proj-dot" style="background:#009FD9"></span>In Progress
-              </div>
+              <div class="proj-status" style="background:#e8f8f1;color:#1e8a5e"><span class="proj-dot" style="background:#2db783"></span>Live</div>
+              <div class="proj-owner">Seann Demafeliz</div>
+            </div>
+            <div class="proj-title">MOPS HQ</div>
+            <div class="proj-desc">The team dashboard for campaign deployment, capacity, and QA performance, so MOPS and leadership can see workload and quality at a glance.</div>
+            <div class="proj-meta"><span class="proj-tag">Internal Tooling</span><span class="proj-tag">Reporting</span><span class="proj-tag">AI-powered</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--tt-gray200);padding-top:10px;font-size:12px;color:var(--tt-black300)"><span>Launched June 2026</span><a href="#" onclick="navigateToCampaign('dashboard');return false" class="inline-link" style="font-weight:600">Open ›</a></div>
+          </div>
+          <div class="proj-card">
+            <div class="proj-card-top">
+              <div class="proj-status" style="background:#e8f8f1;color:#1e8a5e"><span class="proj-dot" style="background:#2db783"></span>Live</div>
               <div class="proj-owner">Manel Martos</div>
             </div>
-            <div class="proj-title">MOPS OS — Operating System</div>
-            <div class="proj-desc">A centralized, always-on internal hub consolidating all MOPS documentation, processes, tools, and team resources in one accessible place.</div>
-            <div class="proj-meta">
-              <span class="proj-tag">Internal Tooling</span>
-              <span class="proj-tag">Governance</span>
-            </div>
+            <div class="proj-title">MOPS OS Portal</div>
+            <div class="proj-desc">The team operating guide: one self-serve home for MOPS processes, tools, training, ownership, and team wins. Built with AI and maintained without a developer.</div>
+            <div class="proj-meta"><span class="proj-tag">Internal Tooling</span><span class="proj-tag">Knowledge Management</span><span class="proj-tag">AI-built</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--tt-gray200);padding-top:10px;font-size:12px;color:var(--tt-black300)"><span>Launched November 2026</span><a href="#" onclick="navigateToCampaign('about-portal');return false" class="inline-link" style="font-weight:600">Open ›</a></div>
           </div>
-
           <div class="proj-card">
             <div class="proj-card-top">
-              <div class="proj-status" style="background:#e6f6fd;color:#009FD9">
-                <span class="proj-dot" style="background:#009FD9"></span>In Progress
-              </div>
+              <div class="proj-status" style="background:#e8f8f1;color:#1e8a5e"><span class="proj-dot" style="background:#2db783"></span>Live</div>
               <div class="proj-owner">Manel Martos</div>
             </div>
-            <div class="proj-title">MOPS Brief Intelligence</div>
-            <div class="proj-desc">AI-powered campaign brief analyzer that assesses readiness, identifies gaps, and recommends next steps before MOPS begins execution.</div>
-            <div class="proj-meta">
-              <span class="proj-tag">AI / Automation</span>
-              <span class="proj-tag">Process</span>
-            </div>
-          </div>
-
-          <div class="proj-card">
-            <div class="proj-card-top">
-              <div class="proj-status" style="background:#e8f8f1;color:#1e8a5e">
-                <span class="proj-dot" style="background:#2db783"></span>Active
-              </div>
-              <div class="proj-owner">MOPS Team</div>
-            </div>
-            <div class="proj-title">Hightouch Audience Migration</div>
-            <div class="proj-desc">Full migration of Iterable audience builds to Hightouch for more reliable, BigQuery-powered segmentation and reduced platform dependency.</div>
-            <div class="proj-meta">
-              <span class="proj-tag">Platform Migration</span>
-              <span class="proj-tag">Hightouch</span>
-            </div>
-          </div>
-
-          <div class="proj-card">
-            <div class="proj-card-top">
-              <div class="proj-status" style="background:#f4eeff;color:#7a50c4">
-                <span class="proj-dot" style="background:#a97ff0"></span>Planning
-              </div>
-              <div class="proj-owner">TBD</div>
-            </div>
-            <div class="proj-title">MOPS QA Automation</div>
-            <div class="proj-desc">Interactive, trackable QA checklist tool embedded in the MOPS portal — replacing manual Google Doc clones with a structured, exportable workflow.</div>
-            <div class="proj-meta">
-              <span class="proj-tag">AI / Automation</span>
-              <span class="proj-tag">QA</span>
-            </div>
+            <div class="proj-title">New Hire Onboarding Portal</div>
+            <div class="proj-desc">A self-serve 4-week onboarding journey with AI lessons and task analysis, cutting the hours spent rebuilding onboarding by hand for each new hire.</div>
+            <div class="proj-meta"><span class="proj-tag">Enablement</span><span class="proj-tag">Onboarding</span><span class="proj-tag">AI-powered</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--tt-gray200);padding-top:10px;font-size:12px;color:var(--tt-black300)"><span>Launched October 2026</span><a href="https://claude.ai/artifact/TPGBYa5D4w4ji7cKbD6rzK" target="_blank" class="inline-link" style="font-weight:600">Open ↗</a></div>
           </div>
 
           <!-- Add more projects here -->
@@ -6274,11 +6184,22 @@ Include as much detail as possible:
               <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:100px;background:var(--tt-gray200);color:var(--tt-black300)">Coming Soon</span>
             </div>
 
-            <div class="card" style="padding:20px;opacity:0.55">
-              <div style="width:40px;height:40px;border-radius:var(--radius-md);background:var(--tt-gray200);margin-bottom:12px"></div>
-              <div style="font-size:14px;font-weight:700;color:var(--tt-black);margin-bottom:4px">Hightouch Audience Segmentation</div>
-              <div style="font-size:12.5px;color:var(--tt-black300);line-height:1.6;margin-bottom:12px">Building and syncing audiences from BigQuery to Iterable using Hightouch.</div>
-              <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:100px;background:var(--tt-gray200);color:var(--tt-black300)">Coming Soon</span>
+            <div class="card card-hover" style="cursor:pointer;padding:20px" onclick="ldOpenModule('hightouch')">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px">
+                <div style="width:40px;height:40px;border-radius:var(--radius-md);background:#f4eeff;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#7a50c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="10" cy="15" r="2"/><path d="M6.5 6.5L9 13.5M13.5 6.5L11 13.5M7 5h6"/></svg>
+                </div>
+                <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:100px;background:#f4eeff;color:#7a50c4">Learning Track</span>
+              </div>
+              <div style="font-size:14px;font-weight:700;color:var(--tt-black);margin-bottom:4px">Hightouch</div>
+              <div style="font-size:12.5px;color:var(--tt-black300);line-height:1.6;margin-bottom:12px">From automated audience syncs to traits configuration — a multi-level track on how MOPS uses Hightouch.</div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="display:flex;align-items:center;gap:6px">
+                  <div style="width:22px;height:22px;border-radius:50%;background:#fff8e1;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#8a6200">GP</div>
+                  <span style="font-size:12px;color:var(--tt-black300)">Gen Peña</span>
+                </div>
+                <span style="font-size:12px;color:var(--tt-black300)">2 modules · 10 questions</span>
+              </div>
             </div>
 
             <div class="card" style="padding:20px;opacity:0.55">
@@ -6296,6 +6217,195 @@ Include as much detail as possible:
             </div>
 
           </div>
+        </div>
+
+
+        <!-- ── TRACK: Hightouch ── -->
+        <div id="ld-module-hightouch" style="display:none">
+
+          <div class="page-header">
+            <div class="page-header-text">
+              <div class="page-eyebrow">Knowledge · Learning &amp; Development</div>
+              <h1 class="page-title">Hightouch</h1>
+              <p class="page-desc">A multi-level learning track on how MOPS uses Hightouch — from automating audience syncs to configuring traits. Work through modules in order, or jump to the level you need.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="ldCloseModule('hightouch')" style="flex-shrink:0;font-size:12.5px">← Back to L&amp;D</button>
+          </div>
+
+          <!-- SME card -->
+          <div class="card" style="margin-bottom:14px;border-left:3px solid #a97ff0">
+            <div class="card-header">
+              <div style="width:44px;height:44px;border-radius:50%;background:#fff8e1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#8a6200;flex-shrink:0">GP</div>
+              <div style="flex:1">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin-bottom:2px">Subject Matter Expert</div>
+                <div style="font-size:15px;font-weight:700;color:var(--tt-black)">Gen Peña</div>
+                <div style="font-size:12.5px;color:var(--tt-black300)">Marketing Operations Manager II</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-shrink:0">
+                <a href="https://thumbtack.slack.com/team/U03E5BCLYEA" target="_blank" class="btn btn-secondary" style="font-size:12px;padding:6px 12px">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  Slack @Gen
+                </a>
+                <a href="mailto:gpena@thumbtack.com" class="btn btn-secondary" style="font-size:12px;padding:6px 12px">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M1 4l5.5 4L12 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Email
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Level legend -->
+          <div class="card" style="margin-bottom:16px;padding:14px 18px">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin-bottom:10px">How Levels Work</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#e8f8f1;color:#1e8a5e;flex-shrink:0">Foundational</span><span style="font-size:12px;color:var(--tt-black300);line-height:1.5">Core concepts and everyday use</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#fff8e1;color:#8a6200;flex-shrink:0">Intermediate</span><span style="font-size:12px;color:var(--tt-black300);line-height:1.5">Applied workflows and optimization</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#fff0f0;color:#cc2c30;flex-shrink:0">Advanced</span><span style="font-size:12px;color:var(--tt-black300);line-height:1.5">Technical setup and configuration</span></div>
+            </div>
+          </div>
+
+          <div class="section-label">Modules</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">
+          <div class="card about-accordion" style="padding:0;overflow:hidden">
+            <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer">
+              <div style="width:34px;height:34px;border-radius:50%;background:#e8f8f1;color:#1e8a5e;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0">1</div>
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
+                  <div style="font-size:14px;font-weight:700;color:var(--tt-black)">Using Hightouch Models to Automate Audiences</div>
+                  <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#e8f8f1;color:#1e8a5e">Foundational</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--tt-black300)">Automate audience generation and syncing from an existing SQL query</div>
+              </div>
+              <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="accordion-body" style="display:none;padding:0 18px 18px;border-top:1px solid var(--tt-gray200)">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin:14px 0 6px">Background</div>
+              <p style="font-size:13px;color:var(--tt-black300);line-height:1.75;margin:0 0 14px">Leverage Hightouch Models to automate audience generation and syncing using an existing SQL query. This is a huge unlock for recurring campaigns — particularly those that currently require manual CSV uploads and audience refreshes for every campaign run. By setting up an automated sync from Hightouch to Iterable, the team can eliminate recurring manual uploads and make the process more efficient and scalable.</p>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin-bottom:8px">Resources</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <a href="https://drive.google.com/file/d/1q_GlIoJt0obo6BHI5y_ItlfbvlurCCof/view" target="_blank" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--tt-gray200);border-radius:var(--radius-md);text-decoration:none;color:var(--tt-black);font-size:13px;font-weight:600">
+                  <span style="font-size:15px">🎥</span><span style="flex:1">Session Recording (Demo)</span>
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="color:var(--tt-black300)"><path d="M10 2H13V5M13 2L7 8M6 3H3V12H12V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="https://docs.google.com/document/d/1QKvbavQ3OPCJUZCzdDlWnZ8nR4eusQSyOpLUNN_9i44/edit?tab=t.0#heading=h.gg1pknw7la16" target="_blank" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--tt-gray200);border-radius:var(--radius-md);text-decoration:none;color:var(--tt-black);font-size:13px;font-weight:600">
+                  <span style="font-size:15px">📄</span><span style="flex:1">Hightouch Campaign — Basic Guide &amp; Process Document</span>
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="color:var(--tt-black300)"><path d="M10 2H13V5M13 2L7 8M6 3H3V12H12V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+          <!-- Knowledge Check -->
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin:16px 0 8px">Knowledge Check</div>
+          <div class="kc-wrap" id="ld-kc-htmodels" style="margin-bottom:0">
+            <div class="kc-locked" id="ld-kc-locked-htmodels" style="display:none">
+              <div class="kc-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#676d73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="12" height="9" rx="2"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8"/></svg></div>
+              <div><div class="kc-title">Hightouch Models Knowledge Check</div><div class="kc-sub">Complete all resources before starting.</div></div>
+            </div>
+            <div id="ld-kc-start-htmodels" style="display:flex;align-items:center;gap:12px;padding:16px;background:#e8f8f1;border-bottom:1px solid var(--tt-gray200)">
+              <div class="kc-icon" style="border-color:#2db783;background:#fff"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1e8a5e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="12" height="9" rx="2"/><path d="M6 8V6a3 3 0 0 1 6 0"/></svg></div>
+              <div style="flex:1"><div class="kc-title">Hightouch Models Knowledge Check</div><div class="kc-sub" style="color:#1e8a5e">5 questions — test your understanding</div></div>
+              <button class="kc-start" onclick="ldStartKC('htmodels')">Start →</button>
+            </div>
+            <div id="ld-quiz-htmodels" style="display:none;padding:20px 20px 16px;border-top:1px solid var(--tt-gray200);background:#fafafa">
+              <div id="ld-quiz-inner-htmodels">
+                <div style="font-size:12px;font-weight:600;color:var(--tt-black300);margin-bottom:10px" id="ld-q-counter-htmodels">Question 1 of 5</div>
+                <div style="font-size:14px;font-weight:600;color:var(--tt-black);margin-bottom:16px;line-height:1.5" id="ld-q-text-htmodels"></div>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px" id="ld-q-opts-htmodels"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;min-height:32px">
+                  <div style="font-size:13px;font-weight:600" id="ld-q-fb-htmodels"></div>
+                  <button class="btn btn-primary" id="ld-q-next-htmodels" onclick="ldNextQ('htmodels')" style="display:none;font-size:13px;padding:8px 18px">Next →</button>
+                </div>
+              </div>
+              <div style="display:none;text-align:center;padding:20px 0 8px" id="ld-quiz-done-htmodels">
+                <div style="width:52px;height:52px;border-radius:50%;background:#e8f8f1;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#1e8a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div style="font-size:16px;font-weight:700;color:var(--tt-black);margin-bottom:6px">Knowledge check complete!</div>
+                <div style="font-size:13px;color:var(--tt-black300)" id="ld-quiz-score-htmodels">Great work!</div>
+              </div>
+            </div>
+          </div>
+
+            </div>
+          </div>
+          <div class="card about-accordion" style="padding:0;overflow:hidden">
+            <div onclick="toggleAccordion(this)" style="display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer">
+              <div style="width:34px;height:34px;border-radius:50%;background:#fff0f0;color:#cc2c30;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0">2</div>
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
+                  <div style="font-size:14px;font-weight:700;color:var(--tt-black)">Hightouch Traits Deep Dive and Set-up</div>
+                  <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;background:#fff0f0;color:#cc2c30">Advanced</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--tt-black300)">Technical setup and configuration of Hightouch Traits for MOPS</div>
+              </div>
+              <svg class="accordion-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform 0.2s;color:var(--tt-black300)"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="accordion-body" style="display:none;padding:0 18px 18px;border-top:1px solid var(--tt-gray200)">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin:14px 0 6px">Background</div>
+              <p style="font-size:13px;color:var(--tt-black300);line-height:1.75;margin:0 0 14px">A dedicated Hightouch knowledge transfer for MOPS focused on the technical setup and configuration of Traits. Watch the session recording, then follow the documented step-by-step guide in the "Hightouch Traits Step by Step" tab of the process document.</p>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin-bottom:8px">Resources</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <a href="https://drive.google.com/file/d/111fL-Ql0ZSos_-Azb3sjMaCMT-vYH8JO/view?usp=drive_link" target="_blank" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--tt-gray200);border-radius:var(--radius-md);text-decoration:none;color:var(--tt-black);font-size:13px;font-weight:600">
+                  <span style="font-size:15px">🎥</span><span style="flex:1">MOPS: Hightouch Traits Deep Dive and Set-up KT (Recording)</span>
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="color:var(--tt-black300)"><path d="M10 2H13V5M13 2L7 8M6 3H3V12H12V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="https://docs.google.com/document/d/1QKvbavQ3OPCJUZCzdDlWnZ8nR4eusQSyOpLUNN_9i44/edit?tab=t.0" target="_blank" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--tt-gray200);border-radius:var(--radius-md);text-decoration:none;color:var(--tt-black);font-size:13px;font-weight:600">
+                  <span style="font-size:15px">📄</span><span style="flex:1">Hightouch Campaign Guide — Traits Step by Step tab</span>
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="color:var(--tt-black300)"><path d="M10 2H13V5M13 2L7 8M6 3H3V12H12V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+          <!-- Knowledge Check -->
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--tt-black300);margin:16px 0 8px">Knowledge Check</div>
+          <div class="kc-wrap" id="ld-kc-httraits" style="margin-bottom:0">
+            <div class="kc-locked" id="ld-kc-locked-httraits" style="display:none">
+              <div class="kc-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#676d73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="12" height="9" rx="2"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8"/></svg></div>
+              <div><div class="kc-title">Hightouch Traits Knowledge Check</div><div class="kc-sub">Complete all resources before starting.</div></div>
+            </div>
+            <div id="ld-kc-start-httraits" style="display:flex;align-items:center;gap:12px;padding:16px;background:#e8f8f1;border-bottom:1px solid var(--tt-gray200)">
+              <div class="kc-icon" style="border-color:#2db783;background:#fff"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1e8a5e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="12" height="9" rx="2"/><path d="M6 8V6a3 3 0 0 1 6 0"/></svg></div>
+              <div style="flex:1"><div class="kc-title">Hightouch Traits Knowledge Check</div><div class="kc-sub" style="color:#1e8a5e">5 questions — test your understanding</div></div>
+              <button class="kc-start" onclick="ldStartKC('httraits')">Start →</button>
+            </div>
+            <div id="ld-quiz-httraits" style="display:none;padding:20px 20px 16px;border-top:1px solid var(--tt-gray200);background:#fafafa">
+              <div id="ld-quiz-inner-httraits">
+                <div style="font-size:12px;font-weight:600;color:var(--tt-black300);margin-bottom:10px" id="ld-q-counter-httraits">Question 1 of 5</div>
+                <div style="font-size:14px;font-weight:600;color:var(--tt-black);margin-bottom:16px;line-height:1.5" id="ld-q-text-httraits"></div>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px" id="ld-q-opts-httraits"></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;min-height:32px">
+                  <div style="font-size:13px;font-weight:600" id="ld-q-fb-httraits"></div>
+                  <button class="btn btn-primary" id="ld-q-next-httraits" onclick="ldNextQ('httraits')" style="display:none;font-size:13px;padding:8px 18px">Next →</button>
+                </div>
+              </div>
+              <div style="display:none;text-align:center;padding:20px 0 8px" id="ld-quiz-done-httraits">
+                <div style="width:52px;height:52px;border-radius:50%;background:#e8f8f1;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#1e8a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div style="font-size:16px;font-weight:700;color:var(--tt-black);margin-bottom:6px">Knowledge check complete!</div>
+                <div style="font-size:13px;color:var(--tt-black300)" id="ld-quiz-score-httraits">Great work!</div>
+              </div>
+            </div>
+          </div>
+
+            </div>
+          </div>
+          </div>
+
+          <!-- Reach out CTA -->
+          <div style="margin-top:14px;background:var(--tt-gray200);border-radius:var(--radius-lg);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--tt-black);margin-bottom:3px">Need more detail or have questions?</div>
+              <div style="font-size:13px;color:var(--tt-black300)">Reach out to <strong>Gen Peña</strong> — the SME for the Hightouch track.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0">
+              <a href="https://thumbtack.slack.com/team/U03E5BCLYEA" target="_blank" class="btn btn-primary" style="font-size:12.5px">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                Slack @Gen
+              </a>
+              <a href="mailto:gpena@thumbtack.com" class="btn btn-secondary" style="font-size:12.5px">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M1 4l5.5 4L12 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Email Gen
+              </a>
+            </div>
+          </div>
+
         </div>
 
         <!-- ── MODULE: Customer Weather Campaigns ── -->
@@ -6607,6 +6717,31 @@ Include as much detail as possible:
     }
   }
 
+  // ── Live L&D stats for About page ─────────────────────
+  function updateLdStats() {
+    try {
+      const ld = document.getElementById('page-ld');
+      const topics = ld ? ld.querySelectorAll('[onclick^="ldOpenModule"]').length : 0;
+      const quizzes = Object.values(ldQuestions || {});
+      const qs = quizzes.reduce((n, q) => n + q.length, 0);
+      const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+      set('ldstat-topics', topics); set('ldstat-modules', quizzes.length); set('ldstat-qs', qs);
+    } catch (e) {}
+  }
+  document.addEventListener('DOMContentLoaded', updateLdStats);
+
+  function switchLabTab(tab) {
+    const on = { tools: tab === 'tools', play: tab === 'play' };
+    document.getElementById('lab-panel-tools').style.display = on.tools ? 'block' : 'none';
+    document.getElementById('lab-panel-play').style.display = on.play ? 'block' : 'none';
+    [['tools', 'lab-tab-tools'], ['play', 'lab-tab-play']].forEach(([k, id]) => {
+      const b = document.getElementById(id);
+      if (!b) return;
+      b.style.color = on[k] ? '#009FD9' : 'var(--tt-black300)';
+      b.style.borderBottomColor = on[k] ? '#009FD9' : 'transparent';
+    });
+  }
+
   function toggleAccordion(header) {
     const body = header.nextElementSibling;
     const chevron = header.querySelector('.accordion-chevron');
@@ -6686,6 +6821,20 @@ Include as much detail as possible:
 
   // ── Learning & Development ────────────────────────────
   const ldQuestions = {
+    htmodels: [
+      { q: 'What does a Hightouch Model use to generate an audience automatically?', opts: ['A manually uploaded CSV file', 'An existing SQL query', 'A Statsig experiment group', 'A Contentful content entry'], c: 1 },
+      { q: 'Which campaigns benefit most from automating audiences with Hightouch Models?', opts: ['One-off launches with a fixed audience', 'Recurring campaigns that need a manual CSV upload and refresh every run', 'Campaigns with no audience targeting', 'Pardot landing page builds'], c: 1 },
+      { q: 'Where does the automated Hightouch sync send the audience?', opts: ['Iterable', 'Google Drive', 'Asana', 'Figma'], c: 0 },
+      { q: 'Which recurring manual step can this approach eliminate?', opts: ['Writing campaign copy', 'Peer QA review', 'Manual audience CSV uploads and refreshes', 'Stakeholder approvals'], c: 2 },
+      { q: 'Besides the demo recording, where can you find the step-by-step process?', opts: ['The Statsig Clean Up Tracker', 'The Hightouch Campaign Basic Guide & Process Document', 'The MOPS HQ Dashboard', 'The Journey Tracker'], c: 1 },
+    ],
+    httraits: [
+      { q: 'What is the focus of the Hightouch Traits KT session?', opts: ['Writing email copy for campaigns', 'The technical setup and configuration of Traits', 'Booking Office Hours', 'Building Pardot landing pages'], c: 1 },
+      { q: 'Where is the documented step-by-step guide for Traits?', opts: ['In the Journey Tracker', 'In the Traits Step by Step tab of the Hightouch Campaign guide', 'In the Standard Suppressions doc', 'In the MOPS Bulletin'], c: 1 },
+      { q: 'Hightouch traits synced to Iterable usually carry which field-name prefix?', opts: ['itbl_', 'mops_', 'ht_', 'sf_'], c: 2 },
+      { q: 'Which trait type would you use for "page visits in the last 7 days"?', opts: ['Count', 'Last / Max', 'Boolean', 'Formula'], c: 0 },
+      { q: 'A trait like "Last Search zipCode" uses which trait type?', opts: ['Count', 'Array', 'Last / Max', 'SQL Aggregation'], c: 2 },
+    ],
     weather: [
       { q: 'What is the primary trigger for a Customer Weather Campaign?', opts: ['A scheduled calendar date', 'A weather condition in the customer\'s location', 'A customer\'s past purchase history', 'A marketing team request'], c: 1 },
       { q: 'Which tool does MOPS primarily use to build and segment audiences for weather campaigns?', opts: ['Pardot', 'Iterable + Hightouch', 'Contentful', 'Statsig'], c: 1 },
@@ -7645,7 +7794,7 @@ Be concise, friendly, and specific. If asked about something not covered, say so
     if (!page) return;
 
     // If it's a MOPS-only page and we're in public view, unlock MOPS view
-    const mopsOnlyPages = ['intel-lab','brief-intelligence','dashboard','qa-process','qa-checklist','onboarding','onboarding-schedule','projects','qa-award','qa-performance','bulletin','quicklinks','new-hire-playbook','changelog','toolkit','asana-boards','tech-stack','ai-playbook','onboarding-journey','ld'];
+    const mopsOnlyPages = ['intel-lab','brief-intelligence','dashboard','qa-process','qa-checklist','onboarding','onboarding-schedule','projects','qa-award','qa-performance','bulletin','quicklinks','new-hire-playbook','changelog','toolkit','asana-boards','tech-stack','onboarding-journey','ld'];
     if (mopsOnlyPages.includes(id) && currentView !== 'mops') {
       setView('mops');
     }
