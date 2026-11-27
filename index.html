@@ -2020,6 +2020,26 @@
     }
       .lab-row:hover { background: var(--tt-gray200); }
 </style>
+<!-- Google Analytics (GA4): paste your Measurement ID below -->
+<script>
+  window.GA_ID = 'G-8ZNC8N43N3';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (!/X{6}/.test(window.GA_ID)) {
+    var gs = document.createElement('script'); gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.GA_ID;
+    document.head.appendChild(gs);
+    gtag('js', new Date());
+    gtag('config', window.GA_ID, { send_page_view: false });
+  }
+  function trackPage(id) {
+    try {
+      var el = document.querySelector('#page-' + id + ' .page-title');
+      var title = el ? el.textContent.trim() : id;
+      gtag('event', 'page_view', { page_title: 'MOPS OS · ' + title, page_location: location.origin + location.pathname + '#' + id, page_path: '/' + id });
+    } catch(e) {}
+  }
+</script>
 </head>
 <body>
 <div class="app">
@@ -7765,6 +7785,7 @@ Be concise, friendly, and specific. If asked about something not covered, say so
       // Update active nav item
       const navItem = document.querySelector('.nav-item[data-page="' + id + '"]');
       if (navItem) navItem.classList.add('active');
+       trackPage(id);
     }
   }
 
@@ -7783,6 +7804,7 @@ Be concise, friendly, and specific. If asked about something not covered, say so
       document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
       // Update URL hash
       try { history.pushState(null, '', '#' + target); } catch(e) {}
+      trackPage(target);
     });
   });
 
@@ -7805,11 +7827,15 @@ Be concise, friendly, and specific. If asked about something not covered, say so
     const navItem = document.querySelector('.nav-item[data-page="' + id + '"]');
     if (navItem) navItem.classList.add('active');
     document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
+    trackPage(id);
   }
 
   // Run immediately after navItems and pages are defined
   if (window.location.hash) {
     navigateToHash(window.location.hash);
+  } else {
+    var homePg = document.querySelector('.page.active');
+    trackPage(homePg ? homePg.id.replace('page-','') : 'home');
   }
 
   // On browser back/forward
